@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHOPROBLOX24H</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
+header{background:#18243b;text-align:center;padding:28px 12px}
+header h1{color:#ffd34e;margin:0;font-size:28px}
+header p{color:#cbd5e1}
+main{max-width:900px;margin:auto;padding:18px}
+h2{color:#ffd34e}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.item{background:#202c43;padding:16px;border-radius:12px;text-align:center}
+.item h3{margin:8px 0}
+.price{color:#ffd34e;font-weight:bold}
+button{background:#f5bd35;color:#171717;border:0;padding:12px 16px;border-radius:8px;font-weight:bold}
+form{background:#202c43;padding:18px;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:0;border-radius:7px}
+footer{text-align:center;padding:25px;color:#9ca3af}
+@media(max-width:480px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>SHOPROBLOX24H</h1>
+<p>Shop Blox Fruits - Uy tín - Nhanh chóng</p>
+</header>
+<main>
+<h2>🔥 SẢN PHẨM</h2>
+<div class="products">
+<div class="item">
+<h3>🐉 Dragon</h3>
+<p class="price">Liên hệ</p>
+<button onclick="chon('Dragon')">Mua ngay</button>
+</div>
+<div class="item">
+<h3>🦊 Kitsune</h3>
+<p class="price">Liên hệ</p>
+<button onclick="chon('Kitsune')">Mua ngay</button>
+</div>
+<div class="item">
+<h3>⛽ Gas</h3>
+<p class="price">Liên hệ</p>
+<button onclick="chon('Gas')">Mua ngay</button>
+</div>
+<div class="item">
+<h3>🐆 Leopard</h3>
+<p class="price">Liên hệ</p>
+<button onclick="chon('Leopard')">Mua ngay</button>
+</div>
+</div>
+<h2>🛒 ĐẶT HÀNG</h2>
+<form onsubmit="datHang(event)">
+<label>Tên Roblox</label>
+<input id="roblox" required placeholder="Nhập tên tài khoản Roblox">
+<label>Sản phẩm</label>
+<select id="sanpham">
+<option>Dragon</option>
+<option>Kitsune</option>
+<option>Gas</option>
+<option>Leopard</option>
+</select>
+<label>Thông tin liên hệ</label>
+<input id="lienhe" required placeholder="Facebook hoặc Zalo">
+<button type="submit">TẠO ĐƠN HÀNG</button>
+</form>
+<div id="ketqua"></div>
+<h2>💳 THANH TOÁN</h2>
+<p>Shop hỗ trợ thanh toán bằng chuyển khoản ngân hàng.</p>
+<p>Thông tin tài khoản sẽ được shop cung cấp khi xác nhận đơn.</p>
+</main>
+<footer>© 2026 SHOPROBLOX24H</footer>
+<script>
+function chon(ten){
+document.getElementById('sanpham').value=ten;
+document.getElementById('sanpham').scrollIntoView({behavior:'smooth'});
+}
+function datHang(e){
+e.preventDefault();
+let don="ĐƠN HÀNG SHOPROBLOX24H\nTên Roblox: "+roblox.value+"\nSản phẩm: "+sanpham.value+"\nLiên hệ: "+lienhe.value;
+document.getElementById('ketqua').innerHTML="<h3>Đơn hàng đã được tạo trên màn hình. Hãy sao chép nội dung bên dưới để gửi shop.</h3><textarea id='don' rows='5'>"+don+"</textarea><button onclick='saoChep()'>Sao chép đơn</button>";
+}
+function saoChep(){
+navigator.clipboard.writeText(document.getElementById('don').value).then(()=>alert('Đã sao chép đơn hàng'));
+}
+</script>
+</body>
+</html>
